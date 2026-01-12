@@ -1,0 +1,75 @@
+-- 1
+SELECT * FROM Sales;
+
+-- 2
+SELECT product_name, category FROM Sales;
+
+-- 3
+SELECT * FROM Sales WHERE sale_date = 2021;
+
+-- 4
+SELECT * FROM Sales WHERE category = 'Electronics';
+
+-- 5
+SELECT * FROM Sales WHERE quantity > 3;
+
+-- 6
+SELECT * FROM Sales WHERE unit_price > 300;
+
+-- 7
+SELECT * FROM Sales ORDER BY product_name ASC;
+
+-- 8
+SELECT * FROM Sales ORDER BY unit_price DESC;
+
+-- 9
+SELECT * FROM Sales ORDER BY quantity ASC;
+
+-- 10
+SELECT SUM(quantity) AS total_quantity FROM Sales;
+
+-- 11
+SELECT AVG(unit_price) AS average_price FROM Sales;
+
+-- 12
+SELECT MAX(unit_price) AS max_price FROM Sales;
+
+-- 13
+SELECT MIN(unit_price) AS min_price FROM Sales;
+
+-- 14
+SELECT category, SUM(quantity) AS total_quantity
+FROM Sales
+GROUP BY category;
+
+-- 15
+SELECT category, AVG(unit_price) AS average_price
+FROM Sales
+GROUP BY category;
+
+-- 16
+SELECT category, COUNT(*) AS number_of_products
+FROM Sales
+GROUP BY category;
+
+-- 17
+SELECT sale_date, SUM(quantity) AS total_quantity
+FROM Sales
+GROUP BY sale_date;
+
+-- 18
+SELECT category
+FROM Sales
+GROUP BY category
+HAVING SUM(quantity) > 10;
+
+-- 19
+SELECT sale_date, MAX(unit_price) AS max_price
+FROM Sales
+GROUP BY sale_date;
+
+-- 20
+SELECT category, AVG(unit_price) AS average_price
+FROM Sales
+GROUP BY category
+ORDER BY average_price DESC;
